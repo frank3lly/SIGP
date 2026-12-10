@@ -233,7 +233,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentSpots = { ...store.getState().spots };
     let hasChanges = false;
 
-    for (const [camId, camData] of Object.entries(data.cameras)) {
+    // Aplica primero las cámaras sin telemetría y luego por antigüedad: si dos
+    // cámaras cubren la misma plaza, gana la lectura más reciente.
+    const cameras = Object.entries(data.cameras)
+      .filter(([, camData]) => camData.last_processed_at != null)
+      .sort(([, a], [, b]) => (a.last_processed_at || 0) - (b.last_processed_at || 0));
+
+    for (const [camId, camData] of cameras) {
       if (!camData.spots) continue;
       camData.spots.forEach((sp) => {
         const slotId = mapCameraSpotToSlotId(camId, sp.spot_id);
