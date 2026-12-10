@@ -217,7 +217,7 @@ export async function renderAdminDashboard(store, token) {
           <img src="/logo.svg" alt="Logo SGIP" class="brand-logo-img" onerror="this.style.display='none';" />
           <div class="brand-text">
             <div class="admin-brand-title-row">
-              <span class="brand-title">SGIP</span>
+              <span class="brand-title">SIGP</span>
               <span class="admin-tag-badge">Administración</span>
             </div>
             <span class="brand-sub">Sistema de Gestión Inteligente de Parqueos</span>
